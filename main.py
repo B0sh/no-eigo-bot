@@ -61,10 +61,12 @@ class MyClient(discord.Client):
         if message.author == self.user:
             return
 
+        if message.type != discord.MessageType.default and message.type != discord.MessageType.reply:
+            return
+
         if message.content == 'ピン':
             await message.channel.send('ポン')
             return
-
 
         if is_english_text(message.system_content):
             try:
